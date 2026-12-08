@@ -1,6 +1,6 @@
 --!nonstrict
--- Bar widget [[widget]] entry: the current demo price, colored by Tibber's
--- price level. Click opens the price panel.
+-- Bar widget [[widget]] entry: the current price, colored by Tibber's price
+-- level. Click opens the price panel.
 --
 --   barWidget.render(tree)      declarative row (column on a vertical bar)
 --   noctalia.togglePanel(id)    open/close the panel

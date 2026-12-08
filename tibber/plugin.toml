@@ -6,7 +6,7 @@ author = "neoscaler"
 license = "MIT"
 icon = "bolt"
 description = "Tibber electricity prices in the bar, a panel and a desktop widget, with the cheapest and most expensive time of the day. Uses demo data or a personal API token."
-tags = ["energy", "prices", "tibber", "demo"]
+tags = ["energy", "prices", "tibber", "api", "demo"]
 dependencies = []
 
 # Personal access token from https://developer.tibber.com. Empty = public demo
@@ -54,8 +54,8 @@ label_key = "settings.show_unit.label"
 description_key = "settings.show_unit.description"
 default = true
 
-# Headless service: polls the Tibber demo API and publishes the parsed model
-# to noctalia.state for the bar widget, panel and desktop widget.
+# Headless service: polls the Tibber API and publishes the parsed model to
+# noctalia.state for the bar widget, panel and desktop widget.
 [[service]]
 id = "prices"
 entry = "service.luau"

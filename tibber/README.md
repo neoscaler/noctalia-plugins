@@ -7,7 +7,7 @@
 ## Features
 
 - **Bar widget** — the current price right in your bar, colored by Tibber's price level (green = cheap … red = very expensive), with a tooltip showing the current slot. Click it to open the panel.
-- **Panel** — current price and level on top, stat tiles for the **cheapest and most expensive time of the day** (plus the daily average and the cheapest slot still ahead), and a bar chart of today's and tomorrow's prices: price axis, hour labels, day filter, dimmed past hours, a divider between the days, and hover details (time, price, level) per bar.
+- **Panel** — current price and level on top, stat tiles for the **cheapest and most expensive time of the day** (plus the daily average and the cheapest slot still ahead), and a bar chart of today's and tomorrow's prices: price axis, hour labels, day filter, dimmed past hours, a divider between the days, and hover details (time, price, level) per bar. The gear opens the plugin settings (API token, units, refresh interval).
 - **Desktop widget** — a compact tile for the desktop with the current price, a sparkline of the day's prices, and the min/max of the day.
 - One headless **service** polls the API and shares the parsed model with all widgets through the plugin's state channel, so every surface stays in sync.
 

@@ -1,5 +1,5 @@
 --!nonstrict
--- Headless [[service]] entry: polls the Tibber demo API on an interval and
+-- Headless [[service]] entry: polls the Tibber API on an interval and
 -- publishes the parsed price model to the plugin's shared state, where the
 -- bar widget, panel and desktop widget watch it.
 --
