@@ -10,3 +10,16 @@ deprecated   = false
 plugin_api   = 43
 tags         = ["hardware", "shortcut", "system", "nixos"]
 dependencies = ["pkexec", "sudo", "sh", "chown", "udevadm"]
+
+[[plugin]]
+id           = "neoscaler/tibber"
+name         = "Tibber"
+version      = "1.0.0"
+author       = "neoscaler"
+license      = "MIT"
+icon         = "bolt"
+description  = "Tibber electricity prices in the bar, a panel and a desktop widget, with the cheapest and most expensive time of the day. Uses demo data or a personal API token."
+deprecated   = false
+plugin_api   = 47
+tags         = ["energy", "prices", "tibber", "api", "demo"]
+dependencies = []
