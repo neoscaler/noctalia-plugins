@@ -1,6 +1,6 @@
 id = "neoscaler/tibber"
 name = "Tibber"
-version = "1.0.0"
+version = "1.0.1"
 plugin_api = 47
 author = "neoscaler"
 license = "MIT"
@@ -78,7 +78,7 @@ entry = "widget.luau"
 [[panel]]
 id = "panel"
 entry = "panel.luau"
-width = 560
+width = 600
 height = "content"
 max_height = 560
 placement = "attached"

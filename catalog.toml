@@ -14,7 +14,7 @@ dependencies = ["pkexec", "sudo", "sh", "chown", "udevadm"]
 [[plugin]]
 id           = "neoscaler/tibber"
 name         = "Tibber"
-version      = "1.0.0"
+version      = "1.0.1"
 author       = "neoscaler"
 license      = "MIT"
 icon         = "bolt"
