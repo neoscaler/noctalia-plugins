@@ -34,7 +34,8 @@ jobs:
           # restored afterwards and stays authoritative for editor integrations.
           cp .luaurc /tmp/luaurc.bak
           printf '{\n  "languageMode": "nonstrict",\n  "lint": { "FunctionUnused": false }\n}\n' > .luaurc
-          ./luau-lsp analyze --definitions=noctalia.d.luau charge-mode tibber
+          mapfile -t plugin_dirs < <(find . -mindepth 2 -maxdepth 2 -name plugin.toml -printf '%h\n' | sed 's#^\./##' | sort)
+          ./luau-lsp analyze --definitions=noctalia.d.luau "${plugin_dirs[@]}"
           rc=$?
           cp /tmp/luaurc.bak .luaurc
           exit $rc
