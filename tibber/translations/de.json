@@ -68,11 +68,11 @@
     "minmax": "↓ {min} ({minTime}) · ↑ {max} ({maxTime})",
     "bar_tooltip": "{price} · {from}–{to} Uhr",
     "level": {
-      "VERY_CHEAP": "sehr günstig",
-      "CHEAP": "günstig",
-      "NORMAL": "normal",
-      "EXPENSIVE": "teuer",
-      "VERY_EXPENSIVE": "sehr teuer"
+      "very_cheap": "sehr günstig",
+      "cheap": "günstig",
+      "normal": "normal",
+      "expensive": "teuer",
+      "very_expensive": "sehr teuer"
     }
   }
 }

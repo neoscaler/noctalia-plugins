@@ -31,7 +31,7 @@ local function priceText(total)
 end
 
 local function levelName(level)
-  return noctalia.tr("ui.level." .. level)
+  return noctalia.tr("ui.level." .. string.lower(level))
 end
 
 local function visibleSlots()

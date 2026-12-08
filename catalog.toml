@@ -14,12 +14,12 @@ dependencies = ["pkexec", "sudo", "sh", "chown", "udevadm"]
 [[plugin]]
 id           = "neoscaler/tibber"
 name         = "Tibber"
-version      = "1.0.1"
+version      = "1.0.2"
 author       = "neoscaler"
 license      = "MIT"
 icon         = "bolt"
-description  = "Tibber electricity prices in the bar, a panel and a desktop widget, with the cheapest and most expensive time of the day. Uses demo data or a personal API token."
+description  = "Tibber electricity prices in the bar, panel and desktop widget, with cheapest and most expensive times."
 deprecated   = false
 plugin_api   = 47
-tags         = ["energy", "prices", "tibber", "api", "demo"]
+tags         = ["network", "panel", "bar", "service", "demo"]
 dependencies = []
