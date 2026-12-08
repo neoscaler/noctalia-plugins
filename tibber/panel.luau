@@ -111,6 +111,8 @@ end
 
 -- Price axis on the left of the bars. Tick positions are pixel-exact:
 -- each label sits at the top of the cell that spans down to the next tick.
+local LABEL_HEIGHT = 12
+
 local function yAxis(r)
   local ticks = model.yTicks(r.lo, r.hi, unit() == "minor")
   local span = r.hi - r.lo
@@ -118,17 +120,40 @@ local function yAxis(r)
     local p = span > 0 and (r.hi - v) / span * BAR_HEIGHT or 0
     return math.max(0, math.min(BAR_HEIGHT, p))
   end
-  local cells = {}
   local n = #ticks
+  local top = math.floor(pos(ticks[n].v))
+  local heights = {}
   for j = n, 1, -1 do
     local p = pos(ticks[j].v)
     local nextP = j > 1 and pos(ticks[j - 1].v) or BAR_HEIGHT
+    heights[j] = math.max(0, math.floor(nextP - p))
+  end
+  -- the lowest label sits at the bottom edge where it has no cell; borrow
+  -- the label height from the cell above so it stays visible
+  if heights[1] < LABEL_HEIGHT then
+    local missing = LABEL_HEIGHT - heights[1]
+    heights[1] = LABEL_HEIGHT
+    for j = 2, n do
+      local take = math.min(missing, heights[j])
+      heights[j] = heights[j] - take
+      missing = missing - take
+      if missing == 0 then
+        break
+      end
+    end
+    top = math.max(0, top - missing)
+  end
+  local cells = {}
+  if top > 0 then
+    table.insert(cells, ui.box({ width = 34, height = top }))
+  end
+  for j = n, 1, -1 do
     table.insert(cells, ui.column({
       width = 34,
-      height = math.max(0, math.floor(nextP - p)),
+      height = heights[j],
       justify = "start",
     }, {
-      ui.label({ text = ticks[j].label, fontSize = 10, color = "on_surface_variant", textAlign = "right", maxLines = 1 }),
+      ui.label({ text = ticks[j].label, fontSize = 10, color = "on_surface_variant", textAlign = "end", maxLines = 1 }),
     }))
   end
   return ui.column({ height = BAR_HEIGHT, gap = 0 }, cells)

@@ -32,7 +32,7 @@
     },
     "show_chart": {
       "label": "Preisdiagramm anzeigen",
-      "description": "Zeigt eine Sparksline der Tagespreise im Desktop-Widget."
+      "description": "Zeigt eine Sparkline der Tagespreise im Desktop-Widget."
     },
     "show_minmax": {
       "label": "Günstigste / teuerste Zeit anzeigen",

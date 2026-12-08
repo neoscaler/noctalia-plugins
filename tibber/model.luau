@@ -12,7 +12,7 @@ local DEMO_TOKEN = "3A77EECF61BD445F47241A5A36202185C35AF3AF58609E19B53F3A8872AD
 
 local PRICE_FIELDS = "total energy tax startsAt level currency"
 
-local QUERY = "query { viewer { homes { id appNickname currentSubscription {"
+local QUERY = "query { viewer { homes { currentSubscription {"
   .. " priceInfo(resolution: QUARTER_HOURLY) { today { " .. PRICE_FIELDS
   .. " } tomorrow { " .. PRICE_FIELDS .. " } } } } }"
 
@@ -111,10 +111,8 @@ local function parse(body)
     return a.t < b.t
   end)
   return {
-    home = tostring(home.appNickname or home.id or "home"),
     currency = currency or "EUR",
     prices = prices,
-    tomorrowReady = type(info.tomorrow) == "table" and #info.tomorrow > 0,
   }
 end
 
@@ -196,13 +194,18 @@ local function range(prices)
   return { lo = lo, hi = hi }
 end
 
--- X-axis labels every 6 h on the hour: { i = 1-based slot index, label = "00" }.
+-- X-axis labels at the first slot of every 6 h block: { i = 1-based slot index,
+-- label = "00" }. Blocks are derived from local time, so zones offset by 30 or
+-- 45 minutes still get labels.
 local function hourTicks(prices)
   local out = {}
+  local block = nil
   for i, p in ipairs(prices) do
     local d = os.date("*t", math.floor(p.t / 1000))
-    if d.min == 0 and d.hour % 6 == 0 then
-      table.insert(out, { i = i, label = string.format("%02d", d.hour) })
+    local nextBlock = math.floor((d.hour * 60 + d.min) / 360)
+    if nextBlock ~= block then
+      table.insert(out, { i = i, label = string.format("%02d", nextBlock * 6) })
+      block = nextBlock
     end
   end
   return out
@@ -225,11 +228,18 @@ local function yTicks(lo, hi, minor)
   local step = best * mag
   local dec = step >= 1 and 0 or (step >= 0.1 and 1 or 2)
   local out = {}
-  local i = math.floor(a / step + 1e-9)
-  local last = math.ceil(b / step - 1e-9)
+  local i = math.ceil(a / step - 1e-9)
+  local last = math.floor(b / step + 1e-9)
   while i <= last do
-    table.insert(out, { v = i * step / k, label = string.format("%." .. dec .. "f", i * step) })
+    local v = i * step
+    if v == 0 then
+      v = 0
+    end
+    table.insert(out, { v = v / k, label = string.format("%." .. dec .. "f", v) })
     i = i + 1
+  end
+  if #out == 0 then
+    table.insert(out, { v = lo, label = string.format("%." .. dec .. "f", a) })
   end
   return out
 end

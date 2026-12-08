@@ -8,7 +8,8 @@
 --   noctalia.state.watch(...)      "tibber.refresh" forces an immediate fetch
 --
 -- Failed requests are retried after 60 s (as in duxtibber) instead of waiting
--- for the full refresh interval, so a not-yet-up network recovers quickly.
+-- for the full refresh interval, so a not-yet-up network recovers quickly. The
+-- same retry covers day rollover, where the cached data has no current slot.
 
 local model = require("./model.luau")
 
@@ -53,7 +54,8 @@ local function fetch()
         nextFetch = at + RETRY_MS
         publishMeta({ ok = false, fetchedAt = at, error = parsed.error })
       else
-        nextFetch = at + refreshMs()
+        local current = model.current(parsed.prices, at)
+        nextFetch = at + (current and refreshMs() or RETRY_MS)
         noctalia.state.set("tibber.prices", parsed)
         publishMeta({ ok = true, fetchedAt = at })
       end
@@ -82,12 +84,14 @@ end
 -- UI entries set this to force a refetch (panel refresh button).
 noctalia.state.watch("tibber.refresh", function()
   nextFetch = 0
+  fetch()
 end)
 
--- Settings changed: refetch on the next tick with the new interval.
+-- Settings changed: refetch immediately with the new interval.
 function onConfigChanged()
   nextFetch = 0
+  fetch()
 end
 
 publishMeta({ ok = false, fetchedAt = 0, error = "loading" })
-nextFetch = 0
+fetch()

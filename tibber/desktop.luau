@@ -44,14 +44,22 @@ local function render()
   }
 
   if showChart and prices then
-    table.insert(kids, ui.graph({
-      values = model.normValues(prices.prices),
-      color = color,
-      fillOpacity = 0.25,
-      lineWidth = 2,
-      width = 180,
-      height = 44,
-    }))
+    local today = {}
+    for _, slot in ipairs(prices.prices) do
+      if slot.day == "today" then
+        table.insert(today, slot)
+      end
+    end
+    if #today > 0 then
+      table.insert(kids, ui.graph({
+        values = model.normValues(today),
+        color = color,
+        fillOpacity = 0.25,
+        lineWidth = 2,
+        width = 180,
+        height = 44,
+      }))
+    end
   end
 
   if showMinMax and st and st.min and st.max then
