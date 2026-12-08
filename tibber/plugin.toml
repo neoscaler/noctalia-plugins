@@ -1,13 +1,23 @@
 id = "neoscaler/tibber"
 name = "Tibber"
 version = "1.0.0"
-plugin_api = 43
+plugin_api = 47
 author = "neoscaler"
 license = "MIT"
 icon = "bolt"
-description = "Tibber electricity prices (demo data) in the bar, a panel and a desktop widget, with the cheapest and most expensive time of the day."
+description = "Tibber electricity prices in the bar, a panel and a desktop widget, with the cheapest and most expensive time of the day. Uses demo data or a personal API token."
 tags = ["energy", "prices", "tibber", "demo"]
 dependencies = []
+
+# Personal access token from https://developer.tibber.com. Empty = public demo
+# data. Declared first so it is the first field in the plugin settings.
+[[setting]]
+key = "api_token"
+type = "string"
+label_key = "settings.api_token.label"
+description_key = "settings.api_token.description"
+default = ""
+secret = true
 
 # How often the price service refetches from the Tibber API. Failed requests
 # are retried after 60 s regardless of this interval.

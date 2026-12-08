@@ -26,6 +26,19 @@ local function refreshMs()
   return v * 60 * 1000
 end
 
+-- Personal access token from the plugin settings; empty falls back to the
+-- public demo token.
+local function apiToken()
+  local configured = noctalia.getConfig("api_token")
+  if type(configured) == "string" then
+    local token = noctalia.string.trim(configured)
+    if token ~= "" then
+      return token
+    end
+  end
+  return model.DEMO_TOKEN
+end
+
 local function publishMeta(meta)
   noctalia.state.set("tibber.meta", meta)
 end
@@ -36,13 +49,15 @@ local function fetch()
   end
   fetching = true
   local now = noctalia.nowMs()
+  local token = apiToken()
+  local demo = token == model.DEMO_TOKEN
   local body = noctalia.json.encode({ query = model.QUERY })
   local accepted = noctalia.http({
     url = model.API_URL,
     method = "POST",
     headers = {
       "Content-Type: application/json",
-      "Authorization: Bearer " .. model.DEMO_TOKEN,
+      "Authorization: Bearer " .. token,
     },
     body = body or "",
   }, function(response)
@@ -52,26 +67,29 @@ local function fetch()
       local parsed = model.parse(response.body)
       if parsed.error then
         nextFetch = at + RETRY_MS
-        publishMeta({ ok = false, fetchedAt = at, error = parsed.error })
+        noctalia.log("tibber: " .. parsed.error)
+        publishMeta({ ok = false, fetchedAt = at, error = parsed.error, demo = demo })
       else
         local current = model.current(parsed.prices, at)
         nextFetch = at + (current and refreshMs() or RETRY_MS)
         noctalia.state.set("tibber.prices", parsed)
-        publishMeta({ ok = true, fetchedAt = at })
+        publishMeta({ ok = true, fetchedAt = at, demo = demo })
       end
     else
+      local reason = response.ok and ("HTTP " .. tostring(response.status)) or "request failed"
+      local detail = response.ok and model.apiError(response.body) or nil
+      if detail then
+        reason = reason .. ": " .. detail
+      end
       nextFetch = at + RETRY_MS
-      publishMeta({
-        ok = false,
-        fetchedAt = at,
-        error = response.ok and ("HTTP " .. response.status) or "request failed",
-      })
+      noctalia.log("tibber: " .. reason)
+      publishMeta({ ok = false, fetchedAt = at, error = reason, demo = demo })
     end
   end)
   if not accepted then
     fetching = false
     nextFetch = now + RETRY_MS
-    publishMeta({ ok = false, fetchedAt = now, error = "request rejected (offline mode?)" })
+    publishMeta({ ok = false, fetchedAt = now, error = "request rejected (offline mode?)", demo = demo })
   end
 end
 
@@ -93,5 +111,5 @@ function onConfigChanged()
   fetch()
 end
 
-publishMeta({ ok = false, fetchedAt = 0, error = "loading" })
+publishMeta({ ok = false, fetchedAt = 0, error = "loading", demo = apiToken() == model.DEMO_TOKEN })
 fetch()

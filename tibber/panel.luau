@@ -209,12 +209,13 @@ local function chart(st, cur, now)
 end
 
 local function footerText()
+  local source = meta and meta.demo == false and noctalia.tr("ui.account") or noctalia.tr("ui.demo")
   if meta and meta.ok then
-    return noctalia.tr("ui.demo") .. " · " .. noctalia.tr("ui.updated", {
+    return source .. " · " .. noctalia.tr("ui.updated", {
       time = os.date("%H:%M", math.floor((meta.fetchedAt or 0) / 1000)),
     })
   end
-  return noctalia.tr("ui.demo")
+  return source
 end
 
 local function render()
@@ -224,6 +225,13 @@ local function render()
   local priceColor = cur and model.levelColor(cur.level) or "on_surface_variant"
 
   local headerRight = {
+    ui.button({
+      glyph = "settings",
+      variant = "ghost",
+      controlSize = "sm",
+      tooltip = noctalia.tr("ui.settings"),
+      onClick = "onSettings",
+    }),
     ui.button({
       glyph = "refresh",
       variant = "ghost",
@@ -335,6 +343,10 @@ function onView(index, _text)
   view = VIEWS[i + 1] or "all"
   hovered = nil
   render()
+end
+
+function onSettings()
+  noctalia.openSettings()
 end
 
 function onRefresh()

@@ -2,7 +2,7 @@
 
 ![preview](thumbnail.webp)
 
-**Tibber** is a [Noctalia](https://docs.noctalia.dev) (v5) plugin that shows **Tibber electricity prices** in your shell, visually modeled after [duxtibber](https://github.com/antonjah/duxtibber). It runs on Tibber's public **demo data** (the demo token from the [API explorer](https://developer.tibber.com)), so it works out of the box — no account, no token.
+**Tibber** is a [Noctalia](https://docs.noctalia.dev) (v5) plugin that shows **Tibber electricity prices** in your shell, visually modeled after [duxtibber](https://github.com/antonjah/duxtibber). It works out of the box on Tibber's public **demo data**; add a personal token from the [API explorer](https://developer.tibber.com) in the plugin settings to show your real prices.
 
 ## Features
 
@@ -26,6 +26,7 @@ noctalia msg plugins enable neoscaler/tibber
 
 | Setting | Default | Description |
 | --- | --- | --- |
+| `api_token` | empty | Personal access token from [developer.tibber.com](https://developer.tibber.com). Empty = public demo data. Stored as a secret, omitted from credential exports. |
 | `refresh_minutes` | `15` | Refetch interval (5 / 15 / 30 / 60). Failed requests retry after 60 s. |
 | `price_unit` | `minor` | `minor` = ct/kWh (EUR), öre/kWh (SEK) etc.; `major` = EUR/kWh, SEK/kWh. |
 | `show_unit` | `true` | Append the unit to prices. |
@@ -34,7 +35,7 @@ noctalia msg plugins enable neoscaler/tibber
 
 ## Data & privacy
 
-- The only network call is a GraphQL POST to `https://api.tibber.com/v1-beta/gql` with Tibber's public demo token (`3A77EE…AD7BE1-1`, from the API explorer). It returns auto-generated demo data only; no personal data is read or sent, and requests honor `shell.offline_mode`.
+- The only network call is a GraphQL POST to `https://api.tibber.com/v1-beta/gql`. With an empty `api_token` it uses Tibber's public demo token (`3A77EE…AD7BE1-1`) and returns auto-generated demo data only; with a personal token it reads your own homes. Requests honor `shell.offline_mode`, and the token is stored as a secret setting.
 - Prices are quarter-hourly slots for today and (once published, usually after 13:00) tomorrow. The currency comes from the API (SEK in the explorer's demo home) and is shown with a matching unit.
 - Price levels follow Tibber's definition relative to the day's average (very cheap / cheap / normal / expensive / very expensive) and are mapped to green / amber / the palette's error color, as in duxtibber.
 

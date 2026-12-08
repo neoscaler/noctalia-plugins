@@ -1,5 +1,9 @@
 {
   "settings": {
+    "api_token": {
+      "label": "Tibber API-Token",
+      "description": "Persönlicher Access Token von developer.tibber.com für deine echten Preise. Leer lassen für die öffentlichen Demo-Daten. Wird in den Plugin-Settings gespeichert und aus Credential-Exporten ausgelassen."
+    },
     "refresh_minutes": {
       "label": "Aktualisierungsintervall",
       "description": "Wie oft die Preise von der Tibber-API neu geladen werden. Fehlgeschlagene Anfragen werden nach 60 Sekunden erneut versucht.",
@@ -45,7 +49,9 @@
     "error": "Preise konnten nicht geladen werden: {error}",
     "updated": "aktualisiert {time}",
     "demo": "Demo-Daten",
+    "account": "Tibber-Konto",
     "refresh": "Jetzt aktualisieren",
+    "settings": "Einstellungen",
     "close": "Schließen",
     "cheapest_today": "Günstigste heute",
     "priciest_today": "Teuerste heute",

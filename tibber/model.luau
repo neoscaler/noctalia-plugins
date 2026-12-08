@@ -2,19 +2,20 @@
 -- Shared Tibber model for the tibber plugin: GraphQL query, response parsing,
 -- statistics (cheapest / most expensive slot of the day) and formatting.
 -- The data logic is ported from duxtibber's Tibber.js
--- (https://github.com/antonjah/duxtibber), restricted to demo-token mode.
+-- (https://github.com/antonjah/duxtibber).
 
 local API_URL = "https://api.tibber.com/v1-beta/gql"
 
 -- Public demo token from Tibber's API explorer (developer.tibber.com). It
--- only grants access to auto-generated demo data, no personal account.
+-- only grants access to auto-generated demo data, no personal account. The
+-- service uses it only when no personal token is configured.
 local DEMO_TOKEN = "3A77EECF61BD445F47241A5A36202185C35AF3AF58609E19B53F3A8872AD7BE1-1"
 
 local PRICE_FIELDS = "total energy tax startsAt level currency"
 
 local QUERY = "query { viewer { homes { currentSubscription {"
   .. " priceInfo(resolution: QUARTER_HOURLY) { today { " .. PRICE_FIELDS
-  .. " } tomorrow { " .. PRICE_FIELDS .. " } } } } }"
+  .. " } tomorrow { " .. PRICE_FIELDS .. " } } } } } }"
 
 -- Days since 1970-01-01 for a civil date (Howard Hinnant's algorithm), so
 -- timestamps parse as UTC without depending on the machine's timezone.
@@ -114,6 +115,23 @@ local function parse(body)
     currency = currency or "EUR",
     prices = prices,
   }
+end
+
+-- Human-readable reason from an error body, for logs and the panel.
+local function apiError(body)
+  if type(body) ~= "string" or body == "" then
+    return nil
+  end
+  local json = noctalia.json.decode(body)
+  if type(json) == "table" then
+    if type(json.errors) == "table" and type(json.errors[1]) == "table" and json.errors[1].message then
+      return tostring(json.errors[1].message)
+    end
+    if json.message then
+      return tostring(json.message)
+    end
+  end
+  return string.sub(body, 1, 160)
 end
 
 -- Slot length in ms, inferred from the data (quarter-hourly or hourly).
@@ -309,6 +327,7 @@ return {
   DEMO_TOKEN = DEMO_TOKEN,
   QUERY = QUERY,
   parse = parse,
+  apiError = apiError,
   slotMs = slotMs,
   current = current,
   stats = stats,
