@@ -21,5 +21,5 @@ icon         = "bolt"
 description  = "Tibber electricity prices in the bar, panel and desktop widget, with cheapest and most expensive times."
 deprecated   = false
 plugin_api   = 47
-tags         = ["network", "panel", "bar", "service", "demo"]
+tags         = ["network", "panel", "bar", "service", "desktop"]
 dependencies = []
